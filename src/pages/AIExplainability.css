@@ -1,0 +1,112 @@
+.explainability-page {
+  max-width: 900px;
+}
+
+.explainability-header {
+  margin-bottom: 40px;
+}
+
+.explainability-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.decisions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.decision-card {
+  padding: 28px;
+  transition: all 0.3s;
+}
+
+.decision-card:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+}
+
+.decision-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.decision-icon {
+  color: var(--neon-blue);
+  flex-shrink: 0;
+}
+
+.decision-icon.alert {
+  color: var(--accent-yellow);
+}
+
+.decision-header h3 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.timestamp {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.decision-reason {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.metrics-row {
+  display: flex;
+  gap: 32px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(0, 212, 255, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.metric svg {
+  color: var(--neon-blue);
+}
+
+.metric-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.explainability-cta {
+  padding: 40px;
+  text-align: center;
+}
+
+.cta-icon {
+  color: var(--neon-blue);
+  margin-bottom: 16px;
+}
+
+.explainability-cta h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.explainability-cta p {
+  color: var(--text-secondary);
+}

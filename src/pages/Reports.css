@@ -1,0 +1,75 @@
+.reports-page {
+  max-width: 600px;
+}
+
+.reports-content {
+  padding: 40px;
+}
+
+.reports-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.reports-icon {
+  color: var(--neon-blue);
+  margin-bottom: 16px;
+}
+
+.reports-header h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.reports-header p {
+  color: var(--text-secondary);
+}
+
+.report-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.reports-page .date-filter {
+  padding: 12px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.reports-page .download-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid var(--neon-blue);
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neon-blue);
+  font-family: var(--font-body);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reports-page .download-btn:hover {
+  background: rgba(0, 212, 255, 0.2);
+}
+
+.reports-note {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.reports-note a {
+  color: var(--neon-blue);
+  text-decoration: none;
+}
+
+.reports-note a:hover {
+  text-decoration: underline;
+}

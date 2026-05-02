@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+*.local
+
+# Env / secrets (never commit)
+.env
+.env.local
+backend/.env
+backend-flask/.env
+# Keep tracked: **/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Flask / SQLite local data
+backend-flask/instance/
+*.db
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE (optional)
+.idea/
