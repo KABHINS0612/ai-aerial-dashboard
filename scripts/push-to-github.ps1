@@ -1,6 +1,13 @@
 <#
-  After one-time: gh auth login
-  Creates a new GitHub repo (if needed), sets origin, pushes main.
+  Push this repo to GitHub with minimal prompts.
+
+  Option A — interactive (one-time in browser):
+    gh auth login
+    .\scripts\push-to-github.ps1 -RepoName ai-aerial-dashboard -Visibility public
+
+  Option B — automatic (token in environment, no browser):
+    Set a Personal Access Token (classic) with "repo" scope as GH_TOKEN or GITHUB_TOKEN,
+    then run this script. Do not commit the token or paste it into chat.
 
   Usage:
     .\scripts\push-to-github.ps1 -RepoName ai-aerial-dashboard -Visibility public
@@ -26,26 +33,48 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
   exit 1
 }
 
-$auth = gh auth status 2>&1
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "Not logged in. Run this once in this folder, then rerun this script:"
-  Write-Host "  gh auth login"
-  exit 1
+function Ensure-GhAuth {
+  gh auth status 2>&1 | Out-Null
+  if ($LASTEXITCODE -eq 0) { return }
+
+  $token = $env:GH_TOKEN
+  if ([string]::IsNullOrWhiteSpace($token)) { $token = $env:GITHUB_TOKEN }
+  if ([string]::IsNullOrWhiteSpace($token)) {
+    Write-Error @"
+Not authenticated with GitHub.
+
+Choose one:
+  1) Interactive:  gh auth login
+  2) Automatic:    set env var GH_TOKEN (or GITHUB_TOKEN) to a PAT with 'repo' scope, then rerun this script.
+
+See: https://github.com/settings/tokens
+"@
+    exit 1
+  }
+
+  $token | gh auth login --hostname github.com --git-protocol https --with-token
+  if ($LASTEXITCODE -ne 0) {
+    Write-Error "gh auth login --with-token failed."
+    exit 1
+  }
 }
 
+Ensure-GhAuth
+
 if ($RemoteUrl -ne "") {
-  $hasOrigin = git remote get-url origin 2>$null
+  git remote get-url origin 2>$null | Out-Null
   if ($LASTEXITCODE -eq 0) {
     git remote set-url origin $RemoteUrl
   } else {
     git remote add origin $RemoteUrl
   }
   git push -u origin main
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   Write-Host "Pushed to $RemoteUrl"
   exit 0
 }
 
-# Create repo on GitHub and push (name must be free on your account)
 $visFlag = if ($Visibility -eq "private") { "--private" } else { "--public" }
 gh repo create $RepoName $visFlag --source=. --remote=origin --push
-Write-Host "Done. Check: gh repo view --web"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Write-Host "Done. Open: gh repo view --web"

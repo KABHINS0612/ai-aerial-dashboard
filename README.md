@@ -129,6 +129,16 @@ To push to an **existing** empty repo instead:
 .\scripts\push-to-github.ps1 -RemoteUrl https://github.com/YOUR_USERNAME/YOUR_REPO.git
 ```
 
+**Fully automatic (no browser)** — create a [Personal Access Token](https://github.com/settings/tokens) with the **repo** scope. Store it only on your machine (never commit it, never paste it in chat). Then in PowerShell for that session:
+
+```powershell
+cd c:\Users\Welcome\ai-aerial-dashboard
+$env:GH_TOKEN = "ghp_your_token_here"
+.\scripts\push-to-github.ps1 -RepoName ai-aerial-dashboard -Visibility public
+```
+
+Or set `GH_TOKEN` / `GITHUB_TOKEN` as a Windows user environment variable once; the script will use it if `gh auth login` was never run.
+
 **Optional — push only README** (after editing it):
 
 ```powershell
