@@ -91,6 +91,37 @@ Frontend runs on `http://localhost:5173` by default. Vite proxies `/api` to the 
 - POST `/api/auth/login` — login (returns `token` + `user`)
 - GET `/api/me` — returns authenticated user details (requires `Authorization: Bearer <token>`)
 
+## Push to GitHub
+
+This repo uses Git with a root `.gitignore` so **`node_modules/`, `.venv/`, `backend-flask/.env`, and local SQLite files** are not committed.
+
+1. On GitHub: **New repository** → create an empty repo (no README/license if you already have commits locally). Copy the remote URL, e.g. `https://github.com/YOUR_USERNAME/YOUR_REPO.git`.
+
+2. **Set your name and email** for commits (use your real GitHub email or your GitHub noreply address):
+
+```powershell
+cd c:\Users\Welcome\ai-aerial-dashboard
+git config --local user.name "Your Name"
+git config --local user.email "your-email@example.com"
+```
+
+3. **Add remote and push** (`main` branch):
+
+```powershell
+cd c:\Users\Welcome\ai-aerial-dashboard
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main
+```
+
+If GitHub asks for a password, use a **Personal Access Token** (PAT), not your account password.
+
+**Optional — push only README** (after editing it):
+
+```powershell
+cd c:\Users\Welcome\ai-aerial-dashboard
+.\scripts\push-readme.ps1 -RemoteUrl https://github.com/YOUR_USERNAME/YOUR_REPO.git -Branch main
+```
+
 ---
 
 If you'd like, I can also add a small `make`/PowerShell script to start both backend and frontend together.
