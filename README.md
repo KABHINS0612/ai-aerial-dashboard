@@ -115,6 +115,20 @@ git push -u origin main
 
 If GitHub asks for a password, use a **Personal Access Token** (PAT), not your account password.
 
+**Faster (GitHub CLI)** — log in once, then create the repo and push in one step:
+
+```powershell
+cd c:\Users\Welcome\ai-aerial-dashboard
+gh auth login
+.\scripts\push-to-github.ps1 -RepoName ai-aerial-dashboard -Visibility public
+```
+
+To push to an **existing** empty repo instead:
+
+```powershell
+.\scripts\push-to-github.ps1 -RemoteUrl https://github.com/YOUR_USERNAME/YOUR_REPO.git
+```
+
 **Optional — push only README** (after editing it):
 
 ```powershell
